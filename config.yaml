@@ -1,0 +1,49 @@
+# SemRAG Configuration
+
+# Semantic Chunking Parameters
+chunking:
+  embedding_model: "all-MiniLM-L6-v2"  # Sentence transformer model
+  max_chunk_tokens: 1024                # Maximum tokens per chunk
+  sub_chunk_tokens: 128                  # Sub-chunk size
+  sub_chunk_overlap: 32                 # Overlap between sub-chunks
+  buffer_size: 2                        # Buffer size for merging (0-10)
+  similarity_threshold: 0.7             # Cosine similarity threshold for chunking
+  min_chunk_size: 50                    # Minimum chunk size in characters
+  batch_size: 64                        # Batch size for embedding generation (larger = faster but more memory)
+
+# Performance Parameters
+performance:
+  use_gpu: true                         # Auto-detect and use GPU if available
+  num_workers: 4                        # Number of parallel workers for processing
+  skip_summaries: false                 # Skip community summaries during initial processing (much faster)
+
+# Knowledge Graph Parameters
+graph:
+  ner_model: "en_core_web_sm"           # spaCy NER model
+  community_algorithm: "leiden"         # leiden or louvain
+  min_entity_frequency: 2                # Minimum entity frequency to include
+  relationship_threshold: 0.3            # Threshold for relationship extraction
+
+# Retrieval Parameters
+retrieval:
+  local_search:
+    top_k: 5                             # Top K results for local search
+    tau_e: 0.6                           # Entity similarity threshold (τ_e)
+    tau_d: 0.5                           # Document similarity threshold (τ_d)
+  global_search:
+    top_k_communities: 3                 # Top K communities
+    top_k_points: 5                      # Top K points from communities
+
+# LLM Parameters
+llm:
+  model: "llama3:8b"                     # Ollama model name
+  temperature: 0.7
+  max_tokens: 512
+  base_url: "http://localhost:11434"    # Ollama API URL
+
+# Data Paths
+paths:
+  pdf_path: "data/Ambedkar_works.pdf"
+  chunks_path: "data/processed/chunks.json"
+  graph_path: "data/processed/knowledge_graph.pkl"
+
